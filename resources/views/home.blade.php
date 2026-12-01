@@ -1,4 +1,7 @@
 <x-layout>
+  @if ($errors->any())
+    {{ dd($errors->all()) }}
+  @endif
   <x-slot:title>
     Home Feed
   </x-slot:title>
@@ -11,7 +14,7 @@
           @csrf
           <div class="form-control w-full">
             <textarea name="message" placeholder="What's on your mind?" class="textarea textarea-bordered w-full"
-              rows="4" maxlength="255" required></textarea>
+              rows="4"></textarea>
           </div>
 
           <div class="mt-4 flex items-center justify-end">
