@@ -32,7 +32,7 @@ class User extends Authenticatable
     }
     public function chirps() : hasMany
     {
-        return $this->HasMany(Chirp::class);
+        return $this->hasMany(Chirp::class);
     }
     // $chirp->user();
 }
