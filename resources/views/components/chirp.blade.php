@@ -20,14 +20,14 @@
       @endif
 
       <div class="min-w-0">
-        <div class="flex items-center space-x-1">
-          <p class="text-sm font-semibold">
+        <div class="flex items-center gap-1">
+          <span class="text-sm font-semibold">
             {{ $chirp->user ? $chirp->user->name : 'Anonymous' }}
-          </p>
+          </span>
           <span class="text-base-content/60"> · </span>
-          <p class="text-sm text-base-content/60">
+          <span class="text-sm text-base-content/60">
             {{ $chirp->created_at->diffForHumans() }}
-          </p>
+          </span>
         </div>
 
         <p class="mt-1">
