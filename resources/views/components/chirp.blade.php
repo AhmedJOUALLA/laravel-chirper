@@ -30,6 +30,21 @@
           </span>
         </div>
 
+        <div>
+          <a href="/chirps/{{ $chirp->id }}/edit" class="btn btn-ghost btx-xs">
+            Edit
+          </a>
+          <form method="POST" action="/chirps/{{ $chirp->id }}">
+            @csrf
+            @method('DELETE')
+            <button type="submit" onclick="return confirm('Are you sure you want to delete this chirp?')"
+              class="btn btn-ghost btn-xs text-error">
+              Delete
+            </button>
+          </form>
+
+        </div>
+        
         <p class="mt-1">
           {{ $chirp->message }}
         </p>
