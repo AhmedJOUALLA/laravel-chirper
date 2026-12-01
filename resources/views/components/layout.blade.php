@@ -29,6 +29,20 @@
     </div>
   </nav>
 
+  @if (session('success'))
+    <div class="toast toast-top toast-center">
+      <div class="alert alert-success animate-fade-out">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+
+          <circle cx="12" cy="12" r="10" stroke-width="2" />
+
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 12 2 2 4-4" />
+        </svg>
+        <span>{{ session('success') }}</span>
+      </div>
+    </div>
+  @endif
+
   <main class="flex-1 container mx-auto px-4 py-8">
     {{ $slot }}
   </main>
