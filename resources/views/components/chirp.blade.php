@@ -19,7 +19,8 @@
         </div>
       @endif
 
-      <div class="min-w-0">
+      <div class="min-w-0 flex-1">
+      <div class="flex justify-between w-full" > 
         <div class="flex items-center gap-1">
           <span class="text-sm font-semibold">
             {{ $chirp->user ? $chirp->user->name : 'Anonymous' }}
@@ -44,7 +45,7 @@
           </form>
 
         </div>
-        
+         </div>
         <p class="mt-1">
           {{ $chirp->message }}
         </p>
