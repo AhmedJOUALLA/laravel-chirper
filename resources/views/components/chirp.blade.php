@@ -20,7 +20,7 @@
       @endif
 
       <div class="min-w-0 flex-1">
-      <div class="flex justify-between w-full" > 
+      <div class="flex justify-between w-full" >
         <div class="flex items-center gap-1">
           <span class="text-sm font-semibold">
             {{ $chirp->user ? $chirp->user->name : 'Anonymous' }}
@@ -35,7 +35,8 @@
           @endif
         </div>
 
-        <div>
+        @can('update', $chirp)
+        <div class="flex gap-1" >
           <a href="/chirps/{{ $chirp->id }}/edit" class="btn btn-ghost btx-xs">
             Edit
           </a>
@@ -49,6 +50,7 @@
           </form>
 
         </div>
+        @endcan
          </div>
         <p class="mt-1">
           {{ $chirp->message }}
