@@ -14,6 +14,7 @@ Route::delete("/chirps/{chirp}", [ChirpController::class, "destroy"]);
 Route::view("/register", "auth.register")
     ->middleware("guest")
     ->name("register");
+    //Le middleware guest empêche donc les utilisateurs déjà authentifiés d'accéder à cette page.
 
 Route::post("/register", Register::class)->middleware("guest");
 
