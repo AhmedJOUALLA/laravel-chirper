@@ -67,7 +67,7 @@ class ChirpController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, chirp $chirp)
+    public function update(Request $request, Chirp $chirp)
     {
          $validated = $request->validate([
             'message'=>'required|string|max:255',
@@ -75,17 +75,20 @@ class ChirpController extends Controller
             'message.required' => 'Please write Something to chirp!', 
             'message.max' => 'Chirps must be 255 characters or less',
         ]);
+        
         $chirp->update($validated) ;
-    
+
+        
         return redirect('/')->with('success', 'Your Chrip has been updated!') ;
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(chirp $chirp)
+    public function destroy(Chirp $chirp)
     {
-        $chirp->delete() ;
+        $chirp->delete();
+        
 
         return redirect('/')->with('success', 'Your Chrip has been deleted!') ;
     }
