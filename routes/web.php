@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\Login;
 use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\ChirpController;
@@ -14,7 +15,6 @@ Route::middleware("auth")->group(function () {
     Route::delete("/chirps/{chirp}", [ChirpController::class, "destroy"]);
 });
 
-
 //Register routes
 Route::view("/register", "auth.register")
     ->middleware("guest")
@@ -23,7 +23,13 @@ Route::view("/register", "auth.register")
 
 Route::post("/register", Register::class)->middleware("guest");
 
-Route::post("/logout", Logout::class)->middleware("auth");
+Route::post("/logout", Logout::class)->middleware("auth")->name('logout');
+
+//LOGIN
+Route::view('/login', 'auth.login')
+->middleware('guest')
+->name('login');
+Route::post("/login", Login::class)->middleware("guest");
 
 // Route::resource('/chirps', ChirpController::class)
 // ->only(['store', 'edit', 'update', 'destroy']) ;
