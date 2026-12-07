@@ -12,7 +12,7 @@ class LikeController extends Controller
      */
     public function __invoke(Chirp $chirp)
     {
-        auth()->user()->likedChirps()->toggle($chirp->id);
+        auth()->user()->likedChirps()->toggle($chirp->id) ;
         return back();
     }
 }

@@ -34,7 +34,7 @@ class User extends Authenticatable
     public function chirps() : HasMany
     {
         return $this->hasMany(Chirp::class);
-    }
+    } 
     public function likedChirps() : BelongsToMany
     {
         return $this->belongsToMany(Chirp::class, 'likes')->withTimestamps() ;

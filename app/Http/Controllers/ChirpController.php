@@ -16,6 +16,7 @@ class ChirpController extends Controller
     public function index()
     {
         $chirps = Chirp::with('user')
+            ->withCount('likers')
             ->latest()
             ->take(50)
             ->get();
