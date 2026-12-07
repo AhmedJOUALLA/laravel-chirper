@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\Login;
 use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\ChirpController;
+use App\Http\Controllers\LikeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get("/", [ChirpController::class, "index"]);
@@ -13,7 +14,10 @@ Route::middleware("auth")->group(function () {
     Route::get("/chirps/{chirp}/edit", [ChirpController::class, "edit"]);
     Route::put("/chirps/{chirp}", [ChirpController::class, "update"]);
     Route::delete("/chirps/{chirp}", [ChirpController::class, "destroy"]);
-    Route::post("/logout", Logout::class)->name('logout');
+    Route::post("/logout", Logout::class)->name("logout");
+    Route::post("/chirps/{chirp}/like", LikeController::class)->name(
+        "chirps.like",
+    );
 });
 
 //Register ROUTES
@@ -23,13 +27,9 @@ Route::view("/register", "auth.register")
 //Le middleware guest empêche donc les utilisateurs déjà authentifiés d'accéder à cette page.
 Route::post("/register", Register::class)->middleware("guest");
 
-
 //LOGIN
-Route::view('/login', 'auth.login')
-    ->middleware('guest')
-    ->name('login');
+Route::view("/login", "auth.login")->middleware("guest")->name("login");
 Route::post("/login", Login::class)->middleware("guest");
-
 
 // Route::resource('/chirps', ChirpController::class)
 // ->only(['store', 'edit', 'update', 'destroy']) ;

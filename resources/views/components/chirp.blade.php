@@ -15,7 +15,6 @@
             {{ $chirp->message }}
         </p>
 
-        <!--@if(auth()->check() && auth()->id() == $chirp->user_id)-->
             <div class="flex justify-end gap-2">
                 @can('update', $chirp)
                 <a href="/chirps/{{ $chirp->id }}/edit"
@@ -36,8 +35,18 @@
                     </button>
                 </form>
                 @endcan
+
+                @auth
+                <form method="POST" action="{{ route('chirps.like', $chirp) }}">
+                    @csrf
+                    <button type="submit" class="btn btn-ghost btn-sm" >Like</button>
+                </form>
+                @endauth
+
+                
             </div>
-        <!--@endif-->
+
+        
 
     </div>
 </div>
