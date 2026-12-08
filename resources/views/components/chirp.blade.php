@@ -44,7 +44,7 @@
                     </button>
                 </form>
                 @endauth
-                 <span>{{ $chirp->likers_count }} likes</span>
+                 <span class="text-sm opacity-60" >{{ $chirp->likers_count }} likes</span>
             </div>
     </div>
 </div>
