@@ -39,10 +39,12 @@
                 @auth
                 <form method="POST" action="{{ route('chirps.like', $chirp) }}">
                     @csrf
-                    <button type="submit" class="btn btn-ghost btn-sm" >Like</button>
-                    <span>{{ $chirp->likers_count }}</span>
+                    <button type="submit" class="btn btn-ghost btn-sm" >
+                        {{ $chirp->is_liked ? 'Unlike' : 'Like' }}
+                    </button>
                 </form>
                 @endauth
+                 <span>{{ $chirp->likers_count }} likes</span>
             </div>
     </div>
 </div>

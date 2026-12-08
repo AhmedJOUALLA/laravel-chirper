@@ -17,14 +17,15 @@ class ChirpController extends Controller
     {
         $chirps = Chirp::with('user')
             ->withCount('likers')
+            ->withExists(['likers as is_liked' => function($query){
+                $query->where('users.id', auth()->id());
+            }])
             ->latest()
             ->take(50)
             ->get();
             
         return view('home', ['chirps' => $chirps]);
     }
-
-
 
     /**
      * Show the form for creating a new resource.
@@ -82,7 +83,6 @@ class ChirpController extends Controller
 
         $chirp->update($validated);
 
-
         return redirect('/')->with('success', 'Your Chrip has been updated!');
     }
 
@@ -93,7 +93,6 @@ class ChirpController extends Controller
     {
         $this->authorize('delete', $chirp);
         $chirp->delete();
-
 
         return redirect('/')->with('success', 'Your Chrip has been deleted!');
     }
