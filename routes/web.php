@@ -19,7 +19,11 @@ Route::middleware("auth")->group(function () {
     Route::post("/chirps/{chirp}/like", LikeController::class)->name(
         "chirps.like",
     );
-    Route::post('/chirps/{chirp}/comment', [CommentController::class , "store"])->name('chirps.comment');
+    Route::post("/chirps/{chirp}/comment", [
+        CommentController::class,
+        "store",
+    ])->name("chirps.comment");
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy') ;
 });
 
 //Register ROUTES
@@ -32,8 +36,6 @@ Route::post("/register", Register::class)->middleware("guest");
 //LOGIN
 Route::view("/login", "auth.login")->middleware("guest")->name("login");
 Route::post("/login", Login::class)->middleware("guest");
-
-
 
 // Route::resource('/chirps', ChirpController::class)
 // ->only(['store', 'edit', 'update', 'destroy']) ;

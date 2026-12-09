@@ -65,6 +65,16 @@
             <div>
                 <span>{{ $comment->user?->name ?? 'User' }}</span>
                 <p>{{ $comment->content }}</p>
+                @can('delete', $comment)
+                <form action="{{ route('comments.destroy' , $comment )}}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button
+                        type="submit"
+                        class="btn btn-ghost btn-sm"
+                        onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+                @endcan
             </div>
             @empty
             <p>No comments yet</p>
