@@ -15,15 +15,14 @@ class ChirpController extends Controller
 
     public function index()
     {
-        $chirps = Chirp::with('user')
-            ->withCount('likers')
+        $chirps = Chirp::with('user', 'comments.user')
+            ->withCount(['likers', 'comments'])
             ->withExists(['likers as is_liked' => function($query){
                 $query->where('users.id', auth()->id());
             }])
             ->latest()
-            ->take(50)
-            ->get();
-            
+            ->paginate(50);
+
         return view('home', ['chirps' => $chirps]);
     }
 

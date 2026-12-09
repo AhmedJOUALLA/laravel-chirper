@@ -59,6 +59,15 @@
                 </form>
                 @endauth
                  <span class="text-sm opacity-60" >{{ $chirp->likers_count }} likes</span>
+                 <span class="text-sm opacity-60" >{{ $chirp->comments_count }} comments</span>
             </div>
+            @forelse($chirp->comments as $comment)
+            <div>
+                <span>{{ $comment->user?->name ?? 'User' }}</span>
+                <p>{{ $comment->content }}</p>
+            </div>
+            @empty
+            <p>No comments yet</p>
+            @endforelse
     </div>
 </div>
