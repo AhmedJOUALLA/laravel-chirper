@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\Login;
 use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\ChirpController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LikeController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,7 @@ Route::middleware("auth")->group(function () {
     Route::post("/chirps/{chirp}/like", LikeController::class)->name(
         "chirps.like",
     );
+    Route::post('/chirps/{chirp}/comment', [CommentController::class , "store"])->name('chirps.comment');
 });
 
 //Register ROUTES
@@ -30,6 +32,8 @@ Route::post("/register", Register::class)->middleware("guest");
 //LOGIN
 Route::view("/login", "auth.login")->middleware("guest")->name("login");
 Route::post("/login", Login::class)->middleware("guest");
+
+
 
 // Route::resource('/chirps', ChirpController::class)
 // ->only(['store', 'edit', 'update', 'destroy']) ;

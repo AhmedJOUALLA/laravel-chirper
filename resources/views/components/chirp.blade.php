@@ -44,6 +44,20 @@
                     </button>
                 </form>
                 @endauth
+
+                @auth
+                <form action="{{ route('chirps.comment', $chirp) }}" method="POST">
+                    @csrf
+                    <input type="text" placeholder="share your comment" name="content"
+                        value="{{ $errors->hasBag('comment' . $chirp->id) ?  old('content') : '' }}" class="@error('content', 'comment' . $chirp->id) input-error @enderror" >
+                        @error('content', 'comment' . $chirp->id)
+                          <div class="label">
+                            <span class="label-text-alt text-error">{{ $message }}</span>
+                          </div>
+                        @enderror
+                    <button type="submit">share</button>
+                </form>
+                @endauth
                  <span class="text-sm opacity-60" >{{ $chirp->likers_count }} likes</span>
             </div>
     </div>

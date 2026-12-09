@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Comment extends Model
 {
-    protected $fillable = ['content', 'user_id', 'chirp_id'];
+    protected $fillable = ['content', 'user_id'];
     
     public function user(): BelongsTo
     {
