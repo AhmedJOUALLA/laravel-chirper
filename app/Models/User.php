@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Models\Comment;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -38,5 +40,9 @@ class User extends Authenticatable
     public function likedChirps() : BelongsToMany
     {
         return $this->belongsToMany(Chirp::class, 'likes')->withTimestamps() ;
+    }
+    public function comments() : HasMany 
+    {
+        return $this->hasMany(Comment::class);
     }
 }
