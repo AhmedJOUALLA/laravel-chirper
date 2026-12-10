@@ -45,4 +45,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class);
     }
+    public function likedComments(): BelongsToMany 
+    {
+        return $this->belongsToMany(Comment::class)->withTimestamps();
+    }
 }

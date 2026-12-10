@@ -92,6 +92,18 @@
                                     </button>
                                 </form>
                             @endcan
+
+                            @auth
+                            <form method="POST" action="{{ route('comments.like', $comment) }}">
+                                @csrf
+                                <button type="submit" class="btn btn-ghost btn-sm" >
+                                    {{ $comment->is_liked ? 'Unlike' : 'Like' }}
+                                </button>
+                            </form>
+                            @endauth
+
+                            <span class="text-xs opacity-60" >{{ $comment->likers_count }}</span>
+                            
                         </div>
                     </div>
                 @empty

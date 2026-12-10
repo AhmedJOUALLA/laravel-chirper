@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\ChirpController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CommentLikeController;
 use App\Http\Controllers\LikeController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,8 @@ Route::middleware("auth")->group(function () {
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
     Route::get("/comments/{comment}/edit", [CommentController::class, 'edit'])->name('comments.edit');
     Route::put("/comments/{comment}", [CommentController::class, 'update'])->name('comments.update') ;
+
+    Route::post('/comments/{comment}/like', CommentLikeController::class)->name('comments.like');
 });
 
 //Register ROUTES
