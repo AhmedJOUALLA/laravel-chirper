@@ -1,4 +1,4 @@
-<div class="card bg-base-100 shadow">
+<div class="card bg-base-100 shadow" id="chirp-{{$chirp->id}}">
     <div class="card-body">
 
         <div class="flex justify-between">
@@ -75,6 +75,15 @@
                         onclick="return confirm('Are you sure?')">Delete</button>
                 </form>
                 @endcan
+
+                @can('update', $comment)
+                <a href="{{ route('comments.edit', $comment) }}"
+                   class="btn btn-ghost btn-sm">
+                    Edit
+                </a>
+                @endcan
+
+                
             </div>
             @empty
             <p>No comments yet</p>

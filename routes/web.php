@@ -23,7 +23,9 @@ Route::middleware("auth")->group(function () {
         CommentController::class,
         "store",
     ])->name("chirps.comment");
-    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy') ;
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::get("/comments/{comment}/edit", [CommentController::class, 'edit'])->name('comments.edit');
+    Route::put("/comments/{comment}", [CommentController::class, 'update'])->name('comments.update') ;
 });
 
 //Register ROUTES

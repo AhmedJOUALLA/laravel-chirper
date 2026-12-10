@@ -52,17 +52,27 @@ class CommentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Comment $comment)
     {
-        //
+        $this->authorize('update', $comment);
+        return view('comments.edit', compact('comment'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Comment $comment)
     {
-        //
+        $this->authorize('update', $comment);
+        $validated = $request->validate([
+            'content' => 'required|string|max:255',
+        ],[
+           'content.required' => "Please write something to comment",
+          'content.max' => "Comment must be 255 Characters or less" 
+        ]);
+        $comment->update($validated);
+
+        return redirect(url('/') . '#chirp-' . $comment->chirp_id)->with('success', 'Your comment has been updated');
     }
 
     /**
