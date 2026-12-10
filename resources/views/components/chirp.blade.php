@@ -82,7 +82,6 @@
                     Edit
                 </a>
                 @endcan
-
                 
             </div>
             @empty

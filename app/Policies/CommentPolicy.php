@@ -13,7 +13,7 @@ class CommentPolicy
      */
     public function update(User $user, Comment $comment): bool
     {
-        return false;
+        return $comment->user_id == $user->id ;
     }
 
     /**
