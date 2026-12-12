@@ -47,4 +47,25 @@ class CommentTest extends TestCase
             "chirp_id" => $chirp->id,
         ]);
     }
+
+    public function test_comment_content_is_required(): void
+    {
+        // arrange
+        $user = User::factory()->create();
+        $chirp = Chirp::factory()->create();
+    
+        // act
+        $response = $this->actingAs($user)->post(
+            route("chirps.comment", $chirp),
+            ["content" => ""],
+        );
+    
+        // assert
+        $response->assertSessionHasErrors(
+            "content",
+            errorBag: "comment" . $chirp->id,
+        );
+        $this->assertDatabaseCount("comments", 0);
+    }
+
 }
