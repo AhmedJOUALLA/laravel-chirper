@@ -68,4 +68,30 @@ class CommentTest extends TestCase
         $this->assertDatabaseCount("comments", 0);
     }
 
+    public function test_author_can_update_own_comment(): void
+    {
+        //arrange 
+        $user = User::factory()->create();
+        $comment = Comment::factory()->create([
+            "user_id" => $user->id,
+            "content" => "Old content",
+        ]);
+
+        // act
+        $response = $this->actingAs($user)->put(
+        route("comments.update", $comment),
+        ["content" => "New content"],
+        );
+
+        // assert 
+        $response->assertRedirect(url("/") . "#chirp-" . $comment->chirp_id);
+        $response->assertSessionHas("success");
+        $this->assertDatabaseHas("comments", [
+            "id" => $comment->id,
+            "content" => "New content"
+        ]);
+        $this->assertDatabaseMissing("comments", [
+            "content" => "Old content"
+        ]);
+    }
 }
