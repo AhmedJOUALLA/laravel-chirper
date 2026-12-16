@@ -94,4 +94,21 @@ class CommentTest extends TestCase
             "content" => "Old content"
         ]);
     }
+    public function test_other_user_cannot_edit_comment(): void
+    {
+        $author = User::factory()->create();
+        $other = User::factory()->create();
+        $comment = Comment::factory()->create([
+            "user_id" => $author->id
+        ]);
+
+
+        //act 
+        $response = $this->actingAs($other)->get(
+            route("comments.edit", $comment)
+        );
+
+        //assert
+        $response->assertForbidden();
+    }
 }
