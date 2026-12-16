@@ -53,13 +53,13 @@ class CommentTest extends TestCase
         // arrange
         $user = User::factory()->create();
         $chirp = Chirp::factory()->create();
-    
+
         // act
         $response = $this->actingAs($user)->post(
             route("chirps.comment", $chirp),
             ["content" => ""],
         );
-    
+
         // assert
         $response->assertSessionHasErrors(
             "content",
@@ -79,8 +79,8 @@ class CommentTest extends TestCase
 
         // act
         $response = $this->actingAs($user)->put(
-        route("comments.update", $comment),
-        ["content" => "New content"],
+            route("comments.update", $comment),
+            ["content" => "New content"],
         );
 
         // assert 
@@ -110,5 +110,31 @@ class CommentTest extends TestCase
 
         //assert
         $response->assertForbidden();
+    }
+    public function test_other_user_cannot_update_comment(): void
+    {
+        //arrange
+        $author = User::factory()->create();
+        $other = User::factory()->create();
+        $comment = Comment::factory()->create([
+            "user_id" => $author->id,
+            "content" => "Original content",
+        ]);
+
+        // act
+        $response = $this->actingAs($other)->put(
+            route("comments.update", $comment),
+            ["content" => "Hacked content"],
+        );
+
+        //assert
+        $response->assertForbidden();
+        $this->assertDatabaseHas("comments", [
+            "id" => $comment->id,
+            "content" => "Original content",
+        ]);
+        $this->assertDatabaseMissing("comments", [
+            "content" => "Hacked content",
+        ]);
     }
 }
