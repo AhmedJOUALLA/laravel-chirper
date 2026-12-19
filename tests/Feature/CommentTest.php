@@ -11,6 +11,7 @@ use App\Models\User;
 class CommentTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_guest_cannot_comment(): void
     {
         // arrange
@@ -70,7 +71,7 @@ class CommentTest extends TestCase
 
     public function test_author_can_update_own_comment(): void
     {
-        //arrange 
+        //arrange
         $user = User::factory()->create();
         $comment = Comment::factory()->create([
             "user_id" => $user->id,
@@ -83,34 +84,35 @@ class CommentTest extends TestCase
             ["content" => "New content"],
         );
 
-        // assert 
+        // assert
         $response->assertRedirect(url("/") . "#chirp-" . $comment->chirp_id);
         $response->assertSessionHas("success");
         $this->assertDatabaseHas("comments", [
             "id" => $comment->id,
-            "content" => "New content"
+            "content" => "New content",
         ]);
         $this->assertDatabaseMissing("comments", [
-            "content" => "Old content"
+            "content" => "Old content",
         ]);
     }
+
     public function test_other_user_cannot_edit_comment(): void
     {
         $author = User::factory()->create();
         $other = User::factory()->create();
         $comment = Comment::factory()->create([
-            "user_id" => $author->id
+            "user_id" => $author->id,
         ]);
 
-
-        //act 
+        //act
         $response = $this->actingAs($other)->get(
-            route("comments.edit", $comment)
+            route("comments.edit", $comment),
         );
 
         //assert
         $response->assertForbidden();
     }
+
     public function test_other_user_cannot_update_comment(): void
     {
         //arrange
@@ -135,6 +137,26 @@ class CommentTest extends TestCase
         ]);
         $this->assertDatabaseMissing("comments", [
             "content" => "Hacked content",
+        ]);
+    }
+
+    public function test_author_can_delete_comment(): void
+    {
+        //arrange
+        $user = User::factory()->create();
+        $comment = Comment::factory()->create([
+            "user_id" => $user->id,
+        ]);
+
+        //act
+        $response = $this->actingAs($user)->delete(
+            route("comments.destroy", $comment),
+        );
+
+        //assert
+        $response->assertRedirect();
+        $this->assertDatabaseMissing("comments", [
+            "id" => $comment->id,
         ]);
     }
 }
