@@ -159,4 +159,24 @@ class CommentTest extends TestCase
             "id" => $comment->id,
         ]);
     }
+    public function test_other_user_cannot_delete_comment(): void
+    {
+        //act
+        $author = User::factory()->create();
+        $other = User::factory()->create();
+        $comment = Comment::factory()->create([
+            "user_id" => $author->id,
+        ]);
+
+        //act
+        $response = $this->actingAs($other)->delete(
+            route("comments.destroy", $comment),
+        );
+
+        //assert
+        $response->assertForbidden();
+        $this->assertDatabaseHas("comments", [
+            "id" => $comment->id,
+        ]);
+    }
 }
