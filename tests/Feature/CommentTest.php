@@ -204,4 +204,14 @@ class CommentTest extends TestCase
             "comment_id" => $comment->id,
         ]);
     }
+
+    public function test_guest_cannot_like_comment(): void
+    {
+        $comment = Comment::factory()->create();
+
+        $response = $this->post(route("comments.like", $comment));
+
+        $response->assertRedirect(route("login"));
+        $this->assertDatabaseCount("comment_user", 0);
+    }
 }
