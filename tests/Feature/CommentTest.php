@@ -179,4 +179,29 @@ class CommentTest extends TestCase
             "id" => $comment->id,
         ]);
     }
+
+    public function test_user_can_like_and_unlike_comment(): void
+    {
+        //arrange
+        $user = User::factory()->create();
+        $comment = Comment::factory()->create();
+
+        //act1: premier clic= like
+        $this->actingAs($user)->post(route("comments.like", $comment));
+
+        //assert 1
+        $this->assertDatabaseHas("comment_user", [
+            "user_id" => $user->id,
+            "comment_id" => $comment->id,
+        ]);
+
+        //act 2: deuxieme clic = unlike
+        $this->actingAs($user)->post(route("comments.like", $comment));
+
+        //assert 2
+        $this->assertDatabaseHas("comment_user", [
+            "user_id" => $user->id,
+            "comment_id" => $comment->id,
+        ]);
+    }
 }
